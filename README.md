@@ -70,4 +70,35 @@ Running 3 stateful Express instances breaks in-process state because each instan
 ---
 
 ## Frontend Lazy Loading & Bundle Size (Task 2)
-*(To be updated after frontend build verification)*
+
+| Build | Main JS Bundle | Gzipped | Separate `DoctorPanel` Chunk |
+| --- | --- | --- | --- |
+| Before `React.lazy` | `178.80 kB` (`index-Dua50LKQ.js`) | `57.84 kB` | None (bundled in main) |
+| After `React.lazy` | `178.21 kB` (`index-CsGC84Go.js`) | `58.03 kB` | `2.02 kB` (`DoctorPanel-CsESMiSh.js`, gzip `1.04 kB`) |
+
+### `npm run build` Output (After Lazy Loading)
+```text
+dist/index.html                        0.42 kB │ gzip:  0.29 kB
+dist/assets/index-DpiayBIB.css         2.42 kB │ gzip:  0.91 kB
+dist/assets/DoctorPanel-CsESMiSh.js    2.02 kB │ gzip:  1.04 kB
+dist/assets/index-CsGC84Go.js        178.21 kB │ gzip: 58.03 kB
+✓ built in 1.03s
+```
+
+---
+
+## Running Locally
+1. **Backend:**
+   ```bash
+   cd backend
+   npm install
+   npm run seed
+   npm start
+   ```
+2. **Frontend:**
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
