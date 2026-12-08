@@ -168,9 +168,12 @@ export default function BookAppointmentPage() {
             </select>
           </div>
 
-          <p style={{ fontSize: '1.1rem', fontWeight: 700, margin: '1rem 0' }}>
-            Payable fee: ₹{payableFee}
-          </p>
+          <div className="fee-summary">
+            <span>Payable fee: ₹{payableFee}</span>
+            <span style={{ fontSize: '0.82rem', fontWeight: 500 }}>
+              {visitType === 'video' ? '20% video discount applied' : 'Standard in-person fee'}
+            </span>
+          </div>
 
           <button type="submit" className="btn" style={{ width: '100%' }} disabled={submitting || !doctorId}>
             {submitting ? 'Booking...' : 'Confirm Booking'}

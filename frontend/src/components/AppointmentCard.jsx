@@ -29,21 +29,31 @@ export default function AppointmentCard({
   const badgeColor = STATUS_COLOR_MAP[status] || '#64748b';
 
   return (
-    <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+    <div
+      className="card"
+      style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: '1rem',
+        flexWrap: 'wrap',
+        borderLeft: `5px solid ${badgeColor}`,
+      }}
+    >
       <div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
-          <strong>#{appointmentNo}</strong>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.45rem' }}>
+          <strong style={{ fontSize: '1.02rem' }}>#{appointmentNo}</strong>
           <span className="badge" style={{ backgroundColor: badgeColor }}>
             {status}
           </span>
           {visitType === 'video' && <span className="video-tag">VIDEO</span>}
         </div>
 
-        <p style={{ margin: '0.2rem 0', fontWeight: 600 }}>{doctorName}</p>
-        <p style={{ margin: '0.2rem 0', color: 'var(--muted)', fontSize: '0.92rem' }}>
-          Date: {formatDateDDMMYYYY(date)} | Slot: {timeSlot} | Type: {visitType}
+        <p style={{ margin: '0.2rem 0', fontWeight: 700, fontSize: '1.05rem' }}>{doctorName}</p>
+        <p style={{ margin: '0.25rem 0', color: 'var(--muted)', fontSize: '0.92rem' }}>
+          Date: {formatDateDDMMYYYY(date)} &bull; Slot: {timeSlot} &bull; Type: {visitType}
         </p>
-        <p style={{ margin: '0.2rem 0', fontWeight: 600 }}>Fee: ₹{fee}</p>
+        <p style={{ margin: '0.25rem 0', fontWeight: 700, color: '#0f172a' }}>Fee: ₹{fee}</p>
       </div>
 
       {status === 'booked' && (

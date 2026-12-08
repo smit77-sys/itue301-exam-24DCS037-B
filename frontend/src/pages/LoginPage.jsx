@@ -135,6 +135,12 @@ export default function LoginPage() {
             {isRegister ? 'Already have an account? Login' : 'New patient? Register here'}
           </button>
         </div>
+
+        <div className="demo-box">
+          <strong>Demo Accounts:</strong>
+          <div>Patient: <code>patient@medislot.com</code> / <code>Patient@123</code></div>
+          <div>Doctor: <code>doctor@medislot.com</code> / <code>Doctor@123</code></div>
+        </div>
       </div>
     </div>
   );
